@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our New Beginning | 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #030207;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(ellipse at 50% 100%,
+    #25103d 0%, #090510 45%, #020205 100%);
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: .5;
+    animation: stars 30s linear infinite;
+}
+
+@keyframes stars {
+    to { transform: translateY(45px); }
+}
+
+.container {
+    position: relative;
+    z-index: 5;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.subtitle {
+    color: #d7aaff;
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 15px #bd50ff;
+}
+
+button {
+    background: linear-gradient(135deg,#d9a83b,#fff0a5,#a66a13);
+    border: 1px solid #ffe7a0;
+    padding: 19px 48px;
+    border-radius: 50px;
+    color: #211000;
+    font-weight: bold;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #b878ff,
+                0 0 50px #e64dbb;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#countdown {
+    font-size: clamp(110px, 25vw, 180px);
+    font-weight: 900;
+    display: none;
+    animation: number .85s ease;
+}
+
+@keyframes number {
+    0% { transform: scale(2); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#year {
+    display: none;
+    font-size: clamp(85px, 22vw, 175px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    background: linear-gradient(
+        180deg,
+        #fff9d0,
+        #ffd75e,
+        #d58a13,
+        #fff0a0
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px #ffc342);
+    animation: golden 2s infinite alternate;
+}
+
+@keyframes golden {
+    from {
+        filter: drop-shadow(0 0 10px #d99a22);
+        transform: scale(.95);
+    }
+    to {
+        filter: drop-shadow(0 0 35px #ffd700);
+        transform: scale(1.05);
+    }
+}
+
+#message {
+    display: none;
+    margin-top: 30px;
+    font-size: clamp(19px, 4vw, 29px);
+    line-height: 1.8;
+    color: #fff;
+    text-shadow: 0 0 15px #ff4dc4,
+                 0 0 30px #a855ff;
+    animation: appear 3s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#name {
+    color: #ffd978;
+    font-size: 18px;
+    letter-spacing: 4px;
+    margin-top: 25px;
+}
+
+.particle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    z-index: 3;
+    pointer-events: none;
+    animation: explosion 1.8s ease-out forwards;
+}
+
+@keyframes explosion {
+    to {
+        transform: translate(var(--x),var(--y));
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="sky">
+    <div class="stars"></div>
+</div>
+
+<div class="container">
+
+<div class="subtitle">A NEW CHAPTER BEGINS</div>
+
+<button id="start" onclick="startCountdown()">
+    ✨ TOUCH TO BEGIN ✨
+</button>
+
+<div id="countdown"></div>
+
+<div id="year">2027</div>
+
+<div id="message">
+    To behtarin sar aghaz-e man<br>
+    vase zendegi boodi ❤️
+
+    <div id="name">HAPPY NEW YEAR ✨</div>
+</div>
+
+</div>
+
+<script>
+
+const colors = [
+    "#ff45c7",
+    "#b66aff",
+    "#45eaff",
+    "#ffd34e",
+    "#ff6688",
+    "#a8ffed",
+    "#ffffff",
+    "#a855ff",
+    "#ff9f43",
+    "#f75cff"
+];
+
+function startCountdown() {
+
+    document.getElementById("start").style.display = "none";
+
+    let count = 10;
+    const display = document.getElementById("countdown");
+
+    display.style.display = "block";
+
+    function next() {
+
+        if (count > 0) {
+
+            display.style.display = "block";
+            display.style.color = colors[10-count];
+            display.style.textShadow =
+                `0 0 20px ${colors[10-count]},
+                 0 0 60px ${colors[10-count]}`;
+
+            display.innerText = count;
+
+            fireworks(12);
+
+            count--;
+
+            setTimeout(next, 1000);
+
+        } else {
+
+            display.style.display = "none";
+
+            fireworks(180);
+
+            setTimeout(() => {
+
+                document.getElementById("year").style.display = "block";
+
+                fireworks(100);
+
+                setTimeout(() => {
+                    document.getElementById("message").style.display = "block";
+                    fireworks(120);
+                }, 1800);
+
+            }, 500);
+
+        }
+    }
+
+    next();
+}
+
+function fireworks(amount) {
+
+    for (let i = 0; i < amount; i++) {
+
+        const p = document.createElement("div");
+
+        p.className = "particle";
+
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight * .8;
+
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+
+        p.style.background =
+            colors[Math.floor(Math.random()*colors.length)];
+
+        p.style.boxShadow = "0 0 12px currentColor";
+
+        p.style.setProperty("--x",
+            (Math.random()-.5)*350 + "px");
+
+        p.style.setProperty("--y",
+            (Math.random()-.5)*350 + "px");
+
+        document.body.appendChild(p);
+
+        setTimeout(() => p.remove(), 1800);
+    }
+}
+
+</script>
+
+</body>
+</html>
